@@ -28,6 +28,16 @@ No host permissions: page content is never read or modified. Suspension uses Chr
 3. Click "Load unpacked" and pick the folder (keep the folder after loading).
 4. Open the popup, set the idle timeout, whitelist the domains you never want to sleep.
 
+## Verify (headless probe)
+
+Clone the repo, then:
+
+```bash
+npm install
+npm run zip    # dist/tabsnooze.zip + landing copy (byte-identical)
+npm run probe  # hermetic end-to-end probe against a headless Chrome (extension + landing)
+```
+
 ---
 
 # TabSnooze (ES)
@@ -59,6 +69,16 @@ Sin permisos de host: el contenido de las páginas nunca se lee ni modifica. La 
 2. Abre `chrome://extensions` y activa el modo desarrollador.
 3. Haz clic en "Cargar descomprimida" y elige la carpeta (consérvala después de cargarla).
 4. Abre el popup, ajusta el tiempo de inactividad y añade a la lista blanca los dominios que nunca quieras dormir.
+
+## Verificación (probe headless)
+
+Clona el repo y ejecuta:
+
+```bash
+npm install
+npm run zip    # dist/tabsnooze.zip + copia en landing (byte-idénticos)
+npm run probe  # probe hermético end-to-end contra un Chrome headless (extensión + landing)
+```
 
 ---
 
