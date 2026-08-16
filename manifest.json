@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "TabSnooze",
+  "version": "1.0.0",
+  "description": "TabSnooze — let the window nap: background tabs are automatically discarded after a configurable idle time (Chrome frees their memory), with per-domain exceptions; click a sleeping tab to wake it instantly.",
+  "permissions": ["storage", "tabs", "alarms"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

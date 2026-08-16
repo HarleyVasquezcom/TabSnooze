@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TabSnooze</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="moonlogo" aria-hidden="true"></span>
+    <div>
+      <h1 data-i18n="name">TabSnooze</h1>
+      <p class="tag" data-i18n="tagline">let the window nap</p>
+    </div>
+  </div>
+  <div class="toprow">
+    <select id="langSel" data-i18n-lang aria-label="Language">
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+      <option value="fr">FR</option>
+      <option value="pt">PT</option>
+      <option value="it">IT</option>
+      <option value="de">DE</option>
+    </select>
+    <a class="credit" data-i18n="credit" href="https://www.linkedin.com/in/harleyvasquez/" target="_blank" rel="noreferrer">Built by Harley Vásquez</a>
+  </div>
+</header>
+
+<div class="settings">
+  <label class="switchrow">
+    <input type="checkbox" id="enabledToggle">
+    <span class="sw"></span>
+    <span data-i18n="enabled">Auto-snooze</span>
+  </label>
+  <label class="timeoutrow">
+    <span data-i18n="timeout">Idle timeout (min)</span>
+    <select id="timeoutSel">
+      <option value="1">1</option>
+      <option value="5">5</option>
+      <option value="10">10</option>
+      <option value="15">15</option>
+      <option value="30">30</option>
+      <option value="60">60</option>
+    </select>
+  </label>
+  <button id="suspendAllBtn" class="primary" data-i18n="suspendAll">Snooze all now</button>
+</div>
+
+<div class="whitelist">
+  <div class="wlhead"><span data-i18n="whitelist">Never snooze these domains</span></div>
+  <div id="wlChips" class="wlchips"></div>
+  <div class="wladd">
+    <input id="wlInput" type="text" data-i18n="addDom" placeholder="Add domain…">
+    <button id="wlAddBtn">+</button>
+  </div>
+</div>
+
+<div class="statsrow"><span id="statsN" class="chip"></span></div>
+
+<main id="list"></main>
+<div id="status" role="status"></div>
+
+<script src="i18n.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

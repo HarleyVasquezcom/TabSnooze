@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TabSnooze — let the window nap</title>
+<style>
+  :root {
+    --gold: #fde047;
+    --indigo: #1e1b4b;
+    --bg: #13122e;
+    --card: #1d1c45;
+    --text: #eef0ff;
+    --muted: #9fa6d9;
+    --lav: #a5b4fc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px 40px;
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 760px; width: 100%; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--gold); font-size: 18px; }
+  .moonlogo {
+    width: 34px; height: 34px; flex: none; border-radius: 50%;
+    background: radial-gradient(circle at 62% 38%, var(--indigo) 0 46%, var(--gold) 47% 100%);
+    border: 1px solid #4a4690; position: relative;
+  }
+  .moonlogo::after { content: 'z'; position: absolute; right: 5px; top: 5px; font-size: 15px; font-weight: 800; color: var(--indigo); }
+  select { background: var(--card); color: var(--text); border: 1px solid #4a4690; border-radius: 8px; padding: 5px 8px; }
+  .hero { text-align: center; margin-bottom: 44px; }
+  .hero h1 { font-size: 44px; color: var(--gold); letter-spacing: 1px; }
+  .hero p.tag { color: var(--muted); font-size: 17px; margin-top: 8px; }
+  .sky { position: relative; height: 120px; margin: 22px 0 30px; }
+  .moon {
+    position: absolute; left: 50%; top: 10px; width: 84px; height: 84px; margin-left: -42px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 64% 34%, var(--indigo) 0 44%, var(--gold) 45% 100%);
+    box-shadow: 0 0 60px rgba(253, 224, 71, 0.35);
+    animation: bob 5s ease-in-out infinite;
+  }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  .star { position: absolute; color: var(--lav); font-size: 15px; animation: twinkle 3s ease-in-out infinite; }
+  .star:nth-of-type(1) { left: 18%; top: 26px; }
+  .star:nth-of-type(2) { left: 28%; top: 70px; animation-delay: 1s; }
+  .star:nth-of-type(3) { right: 20%; top: 34px; animation-delay: 0.5s; }
+  .star:nth-of-type(4) { right: 30%; top: 78px; animation-delay: 1.6s; }
+  .star:nth-of-type(5) { left: 12%; top: 96px; animation-delay: 2.2s; }
+  @keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+  .hero p.honest { color: var(--muted); font-size: 13.5px; line-height: 1.65; max-width: 620px; margin: 0 auto; }
+  .cta {
+    display: inline-block; margin-top: 28px; background: var(--gold); color: #241a00;
+    font-weight: 700; padding: 12px 26px; border-radius: 999px; text-decoration: none; font-size: 15px;
+  }
+  .cta:hover { filter: brightness(1.12); }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 46px; }
+  .card { background: var(--card); border: 1px solid #3a367a; border-radius: 14px; padding: 18px; }
+  .card h3 { color: var(--gold); font-size: 15px; margin-bottom: 8px; }
+  .card li { margin-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+  .perms { margin-top: 16px; }
+  .permnote { background: var(--card); border: 1px solid #3a367a; border-radius: 14px; padding: 16px 18px; margin-top: 16px; font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+  footer { margin-top: 44px; text-align: center; font-size: 12px; color: var(--muted); }
+  footer a { color: var(--lav); text-decoration: none; }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="logo"><span class="moonlogo" aria-hidden="true"></span><span data-i18n="brand">TabSnooze</span></div>
+    <select id="langSel" data-i18n-lang aria-label="Language">
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+      <option value="fr">FR</option>
+      <option value="pt">PT</option>
+      <option value="it">IT</option>
+      <option value="de">DE</option>
+    </select>
+  </div>
+
+  <section class="hero">
+    <h1 data-i18n="heroTitle">TabSnooze</h1>
+    <p class="tag" data-i18n="tagline">let the window nap</p>
+    <div class="sky" aria-hidden="true">
+      <span class="star">✦</span><span class="star">✦</span><span class="star">✦</span><span class="star">✦</span><span class="star">✦</span>
+      <div class="moon"></div>
+    </div>
+    <p class="honest" data-i18n="honest">Background tabs fall asleep after a configurable idle time: Chrome discards them and frees their memory. Click a sleeping tab (or wake it from the popup) and it reloads instantly. Tabs you are viewing, pinned tabs, and whitelisted domains never snooze.</p>
+    <a class="cta" href="tabsnooze.zip" download data-i18n="dl">Download ZIP</a>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <h3 data-i18n="how">What it does</h3>
+      <ul>
+        <li data-i18n="h1">Every minute the extension checks background http(s) tabs; once a tab has been idle for the configured timeout (1–60 min, default 10) it is discarded — Chrome frees its memory.</li>
+        <li data-i18n="h2">Click a sleeping tab and it reloads instantly; the popup offers a Wake button per tab and "Snooze all now" for immediate suspension.</li>
+        <li data-i18n="h3">Per-domain whitelist: whitelisted domains, pinned tabs and the tab you are viewing never snooze.</li>
+        <li data-i18n="h4">The popup shows every http(s) tab with its awake/asleep status, and the clock resets whenever a tab loads — it only sleeps after a continuous idle period.</li>
+        <li data-i18n="h5">Nothing is deleted: a discarded tab keeps its URL and comes back exactly where it was.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 data-i18n="perm">Permissions — minimal and used</h3>
+      <ul>
+        <li data-i18n="p1">storage — settings, the whitelist, and the per-URL idle timestamps live in chrome.storage.local.</li>
+        <li data-i18n="p2">tabs — reads tab URLs/titles/discard state and discards them after the idle timeout.</li>
+        <li data-i18n="p3">No host permissions: page content is never read or modified.</li>
+      </ul>
+      <div class="permnote" data-i18n="note"><b>Honest note:</b> suspension uses Chrome's native tab discard mechanism — the page is unloaded, not cached, and reloading restores it from the network.</div>
+    </div>
+  </section>
+
+  <section class="card perms">
+    <h3 data-i18n="install">Install</h3>
+    <ul>
+      <li data-i18n="i1">Download tabsnooze.zip and unpack it somewhere permanent.</li>
+      <li data-i18n="i2">Open chrome://extensions and enable Developer mode.</li>
+      <li data-i18n="i3">Click "Load unpacked" and pick the folder (keep the folder after loading).</li>
+      <li data-i18n="i4">Open the popup, set the idle timeout, whitelist the domains you never want to sleep.</li>
+    </ul>
+  </section>
+
+  <footer><a data-i18n="credit" href="https://www.linkedin.com/in/harleyvasquez/" target="_blank" rel="noreferrer">Built by Harley Vásquez</a></footer>
+</div>
+
+<script>
+  const I18N = {
+    en: { brand: 'TabSnooze', heroTitle: 'TabSnooze', tagline: 'let the window nap', honest: 'Background tabs fall asleep after a configurable idle time: Chrome discards them and frees their memory. Click a sleeping tab (or wake it from the popup) and it reloads instantly. Tabs you are viewing, pinned tabs, and whitelisted domains never snooze.', dl: 'Download ZIP', how: 'What it does', h1: 'Every minute the extension checks background http(s) tabs; once a tab has been idle for the configured timeout (1–60 min, default 10) it is discarded — Chrome frees its memory.', h2: 'Click a sleeping tab and it reloads instantly; the popup offers a Wake button per tab and "Snooze all now" for immediate suspension.', h3: 'Per-domain whitelist: whitelisted domains, pinned tabs and the tab you are viewing never snooze.', h4: 'The popup shows every http(s) tab with its awake/asleep status, and the clock resets whenever a tab loads — it only sleeps after a continuous idle period.', h5: 'Nothing is deleted: a discarded tab keeps its URL and comes back exactly where it was.', perm: 'Permissions — minimal and used', p1: 'storage — settings, the whitelist, and the per-URL idle timestamps live in chrome.storage.local.', p2: 'tabs — reads tab URLs/titles/discard state and discards them after the idle timeout.', p3: 'No host permissions: page content is never read or modified.', note: '<b>Honest note:</b> suspension uses Chrome\'s native tab discard mechanism — the page is unloaded, not cached, and reloading restores it from the network.', install: 'Install', i1: 'Download tabsnooze.zip and unpack it somewhere permanent.', i2: 'Open chrome://extensions and enable Developer mode.', i3: 'Click "Load unpacked" and pick the folder (keep the folder after loading).', i4: 'Open the popup, set the idle timeout, whitelist the domains you never want to sleep.', credit: 'Built by Harley Vásquez' },
+    es: { brand: 'TabSnooze', heroTitle: 'TabSnooze', tagline: 'deja dormir la ventana', honest: 'Las pestañas en segundo plano se duermen tras un tiempo de inactividad configurable: Chrome las descarta y libera su memoria. Haz clic en una pestaña dormida (o despiértala desde el popup) y se recarga al instante. Las pestañas que estás viendo, las fijadas y los dominios en la lista blanca nunca se duermen.', dl: 'Descargar ZIP', how: 'Qué hace', h1: 'Cada minuto la extensión revisa las pestañas http(s) en segundo plano; cuando una lleva inactiva el tiempo configurado (1–60 min, por defecto 10) se descarta — Chrome libera su memoria.', h2: 'Haz clic en una pestaña dormida y se recarga al instante; el popup ofrece Despertar por pestaña y "Dormir todo ahora" para suspensión inmediata.', h3: 'Lista blanca por dominio: los dominios en la lista, las pestañas fijadas y la pestaña que estás viendo nunca duermen.', h4: 'El popup muestra cada pestaña http(s) con su estado despierta/dormida, y el reloj se reinicia cuando una pestaña carga — solo duerme tras un período continuo de inactividad.', h5: 'Nada se borra: una pestaña descartada conserva su URL y vuelve exactamente donde estaba.', perm: 'Permisos — mínimos y usados', p1: 'storage — ajustes, lista blanca y marcas de inactividad por URL viven en chrome.storage.local.', p2: 'tabs — lee URLs/títulos/estado de descarte y descarta las pestañas tras el tiempo de inactividad.', p3: 'Sin permisos de host: el contenido de las páginas nunca se lee ni modifica.', note: '<b>Nota honesta:</b> la suspensión usa el mecanismo nativo de descarte de Chrome — la página se descarga, no se cachea, y al recargar se restaura desde la red.', install: 'Instalación', i1: 'Descarga tabsnooze.zip y descomprímelo en un lugar permanente.', i2: 'Abre chrome://extensions y activa el modo desarrollador.', i3: 'Haz clic en "Cargar descomprimida" y elige la carpeta (consérvala).', i4: 'Abre el popup, ajusta el tiempo de inactividad y añade a la lista blanca los dominios que nunca quieras dormir.', credit: 'Creado por Harley Vásquez' },
+    fr: { brand: 'TabSnooze', heroTitle: 'TabSnooze', tagline: 'laissez la fenêtre dormir', honest: 'Les onglets en arrière-plan s’endorment après un délai d’inactivité configurable : Chrome les abandonne et libère leur mémoire. Cliquez sur un onglet endormi (ou réveillez-le depuis le popup) et il se recharge aussitôt. Les onglets que vous consultez, les onglets épinglés et les domaines de la liste blanche ne dorment jamais.', dl: 'Télécharger le ZIP', how: 'Ce qu’il fait', h1: 'Chaque minute, l’extension vérifie les onglets http(s) en arrière-plan ; dès qu’un onglet est inactif depuis le délai configuré (1–60 min, défaut 10) il est abandonné — Chrome libère sa mémoire.', h2: 'Cliquez sur un onglet endormi et il se recharge aussitôt ; le popup offre Réveiller par onglet et « Endormir tout maintenant ».', h3: 'Liste blanche par domaine : les domaines de la liste, les onglets épinglés et l’onglet que vous consultez ne dorment jamais.', h4: 'Le popup montre chaque onglet http(s) avec son état éveillé/endormi, et l’horloge se réinitialise à chaque chargement — il ne dort qu’après une inactivité continue.', h5: 'Rien n’est supprimé : un onglet abandonné garde son URL et revient exactement où il était.', perm: 'Permissions — minimales et utilisées', p1: 'storage — réglages, liste blanche et horodatages d’inactivité par URL vivent dans chrome.storage.local.', p2: 'tabs — lit URL/titres/état d’abandon des onglets et les abandonne après le délai.', p3: 'Aucune permission d’hôte : le contenu des pages n’est jamais lu ni modifié.', note: '<b>Note honnête :</b> la suspension utilise le mécanisme natif d’abandon de Chrome — la page est déchargée, pas mise en cache, et le rechargement la restaure depuis le réseau.', install: 'Installation', i1: 'Téléchargez tabsnooze.zip et décompressez-le dans un emplacement permanent.', i2: 'Ouvrez chrome://extensions et activez le mode développeur.', i3: 'Cliquez sur « Charger l’extension non empaquetée » et choisissez le dossier (conservez-le).', i4: 'Ouvrez le popup, réglez le délai et ajoutez à la liste blanche les domaines à ne jamais endormir.', credit: 'Créé par Harley Vásquez' },
+    pt: { brand: 'TabSnooze', heroTitle: 'TabSnooze', tagline: 'deixe a janela dormir', honest: 'As guias em segundo plano adormecem após um tempo de inatividade configurável: o Chrome as descarta e libera a memória. Clique em uma guia adormecida (ou acorde-a pelo popup) e ela recarrega na hora. Guias que você está vendo, fixadas e domínios na lista de exceções nunca dormem.', dl: 'Baixar ZIP', how: 'O que faz', h1: 'A cada minuto a extensão verifica as guias http(s) em segundo plano; quando uma guia fica inativa pelo tempo configurado (1–60 min, padrão 10) ela é descartada — o Chrome libera a memória.', h2: 'Clique em uma guia adormecida e ela recarrega na hora; o popup oferece Acordar por guia e "Dormir tudo agora".', h3: 'Lista de exceções por domínio: domínios da lista, guias fixadas e a guia que você está vendo nunca dormem.', h4: 'O popup mostra cada guia http(s) com status acordada/dormindo, e o relógio reinicia quando uma guia carrega — ela só dorme após um período contínuo de inatividade.', h5: 'Nada é apagado: uma guia descartada mantém a URL e volta exatamente onde estava.', perm: 'Permissões — mínimas e usadas', p1: 'storage — configurações, lista de exceções e marcas de inatividade por URL ficam no chrome.storage.local.', p2: 'tabs — lê URLs/títulos/estado de descarte e descarta as guias após o tempo de inatividade.', p3: 'Sem permissões de host: o conteúdo das páginas nunca é lido nem modificado.', note: '<b>Nota honesta:</b> a suspensão usa o mecanismo nativo de descarte do Chrome — a página é descarregada, não fica em cache, e recarregar a restaura a partir da rede.', install: 'Instalação', i1: 'Baixe o tabsnooze.zip e descompacte em um lugar permanente.', i2: 'Abra chrome://extensions e ative o modo desenvolvedor.', i3: 'Clique em "Carregar sem compactação" e escolha a pasta (mantenha-a).', i4: 'Abra o popup, ajuste o tempo de inatividade e adicione à lista de exceções os domínios que nunca devem dormir.', credit: 'Criado por Harley Vásquez' },
+    it: { brand: 'TabSnooze', heroTitle: 'TabSnooze', tagline: 'lascia dormire la finestra', honest: 'Le schede in background si addormentano dopo un tempo di inattività configurabile: Chrome le scarta e libera la memoria. Clicca su una scheda addormentata (o svegliala dal popup) e si ricarica all’istante. Le schede che stai guardando, quelle fissate e i domini in lista bianca non dormono mai.', dl: 'Scarica ZIP', how: 'Cosa fa', h1: 'Ogni minuto l’estensione controlla le schede http(s) in background; quando una scheda è inattiva da quanto configurato (1–60 min, default 10) viene scartata — Chrome libera la memoria.', h2: 'Clicca su una scheda addormentata e si ricarica all’istante; il popup offre Sveglia per scheda e "Addormenta tutto ora".', h3: 'Lista bianca per dominio: i domini della lista, le schede fissate e la scheda che stai guardando non dormono mai.', h4: 'Il popup mostra ogni scheda http(s) con stato sveglia/addormentata, e l’orologio si azzera quando una scheda carica — dorme solo dopo un periodo continuo di inattività.', h5: 'Nulla viene eliminato: una scheda scartata mantiene la URL e torna esattamente dov’era.', perm: 'Permessi — minimi e usati', p1: 'storage — impostazioni, lista bianca e marcatori di inattività per URL vivono in chrome.storage.local.', p2: 'tabs — legge URL/titoli/stato di scarto e scarta le schede dopo il tempo di inattività.', p3: 'Nessun permesso host: il contenuto delle pagine non viene mai letto né modificato.', note: '<b>Nota onesta:</b> la sospensione usa il meccanismo nativo di scarto di Chrome — la pagina viene scaricata, non messa in cache, e il ricaricamento la ripristina dalla rete.', install: 'Installazione', i1: 'Scarica tabsnooze.zip e decomprimilo in un posto permanente.', i2: 'Apri chrome://extensions e attiva la modalità sviluppatore.', i3: 'Clicca su "Carica estensione non pacchettizzata" e scegli la cartella (conservala).', i4: 'Apri il popup, imposta il tempo di inattività e aggiungi alla lista bianca i domini da non addormentare mai.', credit: 'Creato da Harley Vásquez' },
+    de: { brand: 'TabSnooze', heroTitle: 'TabSnooze', tagline: 'lass das Fenster schlafen', honest: 'Hintergrund-Tabs schlafen nach einer einstellbaren Leerlaufzeit ein: Chrome verwirft sie und gibt den Speicher frei. Klicke auf einen schlafenden Tab (oder wecke ihn im Popup) und er lädt sofort neu. Tabs, die du gerade betrachtest, angeheftete Tabs und Domains auf der Whitelist schlafen nie.', dl: 'ZIP herunterladen', how: 'Was es tut', h1: 'Jede Minute prüft die Erweiterung Hintergrund-Tabs; sobald ein Tab die konfigurierte Leerlaufzeit erreicht (1–60 Min., Standard 10), wird er verworfen — Chrome gibt den Speicher frei.', h2: 'Klicke auf einen schlafenden Tab und er lädt sofort neu; das Popup bietet Aufwecken pro Tab und „Jetzt alle einschläfern".', h3: 'Whitelist pro Domain: gelistete Domains, angeheftete Tabs und der gerade betrachtete Tab schlafen nie.', h4: 'Das Popup zeigt jeden http(s)-Tab mit Status wach/schlafend, und die Uhr startet bei jedem Laden neu — ein Tab schläft nur nach durchgehender Leerlaufzeit.', h5: 'Nichts wird gelöscht: Ein verworfener Tab behält seine URL und kommt genau dorthin zurück, wo er war.', perm: 'Berechtigungen — minimal und genutzt', p1: 'storage — Einstellungen, Whitelist und Leerlauf-Zeitstempel pro URL leben in chrome.storage.local.', p2: 'tabs — liest URLs/Titel/Verworfen-Zustand und verwirft Tabs nach der Leerlaufzeit.', p3: 'Keine Host-Berechtigungen: Seiteninhalte werden nie gelesen oder verändert.', note: '<b>Ehrlicher Hinweis:</b> Die Suspendierung nutzt Chromes nativen Tab-Verwerf-Mechanismus — die Seite wird entladen, nicht gecacht, und das Neuladen stellt sie aus dem Netz wieder her.', install: 'Installation', i1: 'Lade tabsnooze.zip herunter und entpacke es an einen dauerhaften Ort.', i2: 'Öffne chrome://extensions und aktiviere den Entwicklermodus.', i3: 'Klicke auf „Entpackte Erweiterung laden" und wähle den Ordner (behalte ihn).', i4: 'Öffne das Popup, stelle die Leerlaufzeit ein und füge der Whitelist die Domains hinzu, die nie schlafen sollen.', credit: 'Erstellt von Harley Vásquez' },
+  };
+  const KEY = 'ts:landingLang';
+  const SUPPORTED = ['en', 'es', 'fr', 'pt', 'it', 'de'];
+  async function current() {
+    let lang;
+    try { const s = await chrome.storage.local.get(KEY); lang = s[KEY]; } catch (e) { /* no extension context */ }
+    if (typeof lang !== 'string' || !SUPPORTED.includes(lang)) lang = localStorage.getItem(KEY);
+    if (typeof lang !== 'string' || !SUPPORTED.includes(lang)) {
+      lang = (navigator.language || 'en').toLowerCase().split('-')[0];
+      if (!SUPPORTED.includes(lang)) lang = 'en';
+    }
+    return lang;
+  }
+  async function apply() {
+    const lang = await current();
+    const d = I18N[lang] || I18N.en;
+    document.title = d.heroTitle + ' — ' + d.tagline;
+    for (const el of document.querySelectorAll('[data-i18n]')) {
+      const k = el.getAttribute('data-i18n');
+      if (k === 'note') { el.innerHTML = d[k]; continue; }
+      el.textContent = d[k] || I18N.en[k];
+    }
+    const sel = document.querySelector('[data-i18n-lang]');
+    if (sel) sel.value = lang;
+  }
+  document.querySelector('[data-i18n-lang]').addEventListener('change', async (e) => {
+    localStorage.setItem(KEY, e.target.value);
+    await apply();
+  });
+  apply();
+</script>
+</body>
+</html>

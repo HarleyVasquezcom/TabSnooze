@@ -1,0 +1,16 @@
+{
+  "name": "tabsnooze",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TabSnooze — let the window nap (MV3): background http(s) tabs are discarded after a configurable idle time via chrome.tabs.discard, with a per-domain whitelist; nothing is deleted, no host permissions.",
+  "type": "module",
+  "scripts": {
+    "probe": "node tests/probe.mjs",
+    "zip": "node tools/zip.mjs",
+    "gen-icons": "node tools/gen-icons.mjs"
+  },
+  "devDependencies": {
+    "archiver": "^7.0.1",
+    "puppeteer": "^25.7.0"
+  }
+}
